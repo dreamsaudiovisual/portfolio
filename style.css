@@ -1,0 +1,788 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: black;
+  overflow-x: hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* VIDEO HERO */
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+/* NAV */
+.hero nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10vh;
+  z-index: 3;
+}
+
+.nav-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 40px;
+  color: white;
+}
+
+/* HERO TEXT */
+.hero-content {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.center-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: white;
+}
+
+.center-text h2 {
+  font-size: 0.9rem;
+  letter-spacing: 6px;
+  opacity: 0.85;
+}
+
+.center-text h1 {
+  font-size: clamp(3rem, 7vw, 5rem);
+  letter-spacing: 6px;
+  line-height: 0.95;
+}
+
+.center-text p {
+  opacity: 0.85;
+}
+
+/* ================= PORTFOLIO HEADER ================= */
+
+.portfolio-section {
+  padding: 60px 0 40px; /* 🔑 reduz o vazio preto */
+  text-align: center;
+  color: white;
+}
+
+
+
+.portfolio-title {
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+}
+
+.portfolio-subtitle {
+  opacity: 0.7;
+  margin-top: 8px;
+}
+
+/* ================= PORTFOLIO ================= */
+
+.portfolio-full {
+  width: 100%;
+}
+
+.portfolio-item {
+  width: 100%;
+}
+
+/* IMAGEM PRINCIPAL (CLICK) */
+.portfolio-image {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+
+.portfolio-image img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.portfolio-image:hover img {
+  transform: scale(1.03);
+}
+
+/* HOVER TEXTO */
+.portfolio-hover {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.portfolio-hover span {
+  color: white;
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.portfolio-image:hover .portfolio-hover {
+  opacity: 1;
+}
+
+/* ================= PAINEL ================= */
+
+.portfolio-panel {
+  max-height: 0;
+  overflow: hidden;
+  background: transparent;
+  transition: max-height 0.6s ease;
+
+  /* 🔑 força contexto único */
+  display: flex;
+  flex-direction: column;
+}
+
+
+.portfolio-item.active .portfolio-panel {
+  max-height: 3000px;
+}
+
+/* VIDEO NO TOPO DO PAINEL */
+.panel-video-top {
+  width: 100%;
+}
+
+.panel-video-top video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;     /* não corta */
+  background: transparent; /* sem borda preta */
+}
+
+/* IMAGEM ÚNICA ABAIXO DO VÍDEO */
+.panel-image-full {
+  width: 100%;
+}
+
+.panel-image-full img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+
+  .nav-container {
+    padding-left: 20px;
+  }
+
+  .center-text h1 {
+    font-size: 3rem;
+  }
+}
+
+/* COLAGEM ABSOLUTA ENTRE VIDEO E IMAGEM */
+.panel-video-top {
+  position: relative;
+  z-index: 1;
+}
+
+.panel-video-top video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px; /* 🔥 remove linha fantasma */
+}
+
+.panel-image-full {
+  position: relative;
+  z-index: 0;
+}
+
+.panel-image-full img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portfolio-full {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.center-text h1 {
+  position: relative;
+  overflow: hidden;
+}
+
+
+.center-text h1 {
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.12),
+    0 0 20px rgba(255,255,255,0.08);
+  animation: glowSoft 7s ease-in-out infinite;
+}
+
+@keyframes glowSoft {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.12),
+      0 0 20px rgba(255,255,255,0.08);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(255,255,255,0.2),
+      0 0 30px rgba(255,255,255,0.12);
+  }
+}
+
+.portfolio-title,
+.partners-title {
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.12),
+    0 0 20px rgba(255,255,255,0.08);
+  animation: portfolioGlow 7s ease-in-out infinite;
+}
+
+
+@keyframes portfolioGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.12),
+      0 0 20px rgba(255,255,255,0.08);
+  }
+  50% {
+    text-shadow:
+      0 0 14px rgba(255,255,255,0.22),
+      0 0 32px rgba(255,255,255,0.15);
+  }
+}
+
+/* TEXTO SOBRE A FOTO (PORTFOLIO) */
+.portfolio-hover span {
+  color: white;
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  text-shadow:
+    0 0 6px rgba(255,255,255,0.35),
+    0 0 18px rgba(255,255,255,0.25);
+
+  animation: portfolioTextGlow 4s ease-in-out infinite;
+}
+
+/* ANIMAÇÃO DO GLOW */
+@keyframes portfolioTextGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 6px rgba(255,255,255,0.35),
+      0 0 18px rgba(255,255,255,0.25);
+  }
+  50% {
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.55),
+      0 0 30px rgba(255,255,255,0.45);
+  }
+}
+
+
+.portfolio-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("./portfolio-bg.jpg");
+  background-size: cover;
+  background-position: center;
+
+  filter: brightness(0.35);
+  z-index: 0;
+}
+
+.portfolio-section * {
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER DO PORTFOLIO COM FUNDO */
+.portfolio-section {
+  position: relative;
+  overflow: hidden;
+  background: black;
+}
+
+/* FUNDO */
+.portfolio-header-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.portfolio-header-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.35); /* mantém legível */
+}
+
+/* TEXTO NA FRENTE */
+.portfolio-section h2,
+.portfolio-section p {
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER DO PORTFOLIO COM FUNDO */
+.portfolio-section {
+  position: relative;
+  overflow: hidden;
+  background: black;
+}
+
+/* FUNDO */
+.portfolio-header-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.portfolio-header-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.35); /* mantém legível */
+}
+
+/* TEXTO NA FRENTE */
+.portfolio-section h2,
+.portfolio-section p {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= PARCEIROS ================= */
+
+.partners-title {
+  color: white;
+  font-size: 1.0rem;
+  letter-spacing: 4px;
+  margin-bottom: 240px;
+  position: relative;
+  top: 40px;
+
+  /* AJUSTE FINO */
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 24px;
+}
+
+
+.partners {
+  background: black;
+  padding: 120px 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* remove qualquer espaço lateral */
+.partners-marquee {
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* trilho ocupa exatamente o necessário */
+.partners-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+/* LOGOS — aqui está a chave */
+.partners-track img {
+  height: 90px;
+  margin: 0 1px;   /* 👈 controla o espaçamento ENTRE logos */
+  padding: 0;
+  display: block;
+}
+
+
+/* imagem */
+
+
+/* animação */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.partners img,
+.partners-track img {
+  height: 90px;
+  margin-right: 1px; /* 🔥 diminui o espaço entre logos */
+  user-select: none;
+  pointer-events: none;
+}
+
+
+
+.partners {
+  margin-top: -140px; /* sobe tudo */
+}
+
+/* FORÇA GLOW NO TÍTULO "NOSSOS PARCEIROS" */
+.partners-title {
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.15),
+    0 0 22px rgba(255,255,255,0.12);
+  animation: portfolioGlow 7s ease-in-out infinite;
+}
+
+/* ================= TÍTULO PARCEIROS (MESMO DO PORTFOLIO) ================= */
+
+.partners-title {
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  color: white;
+
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.12),
+    0 0 20px rgba(255,255,255,0.08);
+
+  animation: portfolioGlow 7s ease-in-out infinite;
+
+  /* 🔑 POSICIONAMENTO */
+  margin-top: -120px;   /* sobe para perto do Pagani */
+  margin-bottom: 60px;
+
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ================= PARCEIROS ================= */
+
+/* ================= PARCEIROS ================= */
+
+.partners {
+  position: relative;
+  background: black;
+  margin-top: -0px;
+  padding: 120px 0 120px;
+  overflow: hidden;
+
+}
+
+/* VÍDEO DE FUNDO */
+.partners-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  filter: brightness(0.35);
+
+  z-index: -1;      /* 🔥 chave */
+  pointer-events: none;
+}
+
+
+/* TÍTULO */
+.partners-title {
+  position: relative;
+  z-index: 1;
+
+  color: white;
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.12),
+    0 0 20px rgba(255,255,255,0.08);
+
+  animation: portfolioGlow 7s ease-in-out infinite;
+
+  margin-top: -150px;
+
+  margin-bottom: 48px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* MARQUEE */
+.partners-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* TRILHO */
+.partners-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+/* LOGOS — ESPAÇAMENTO CORRETO */
+.partners-track img {
+  height: 90px;
+  margin-right: 0px;   /* 🔥 AQUI está o controle real */
+  padding: 0;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ANIMAÇÃO */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================= CONTATO ================= */
+
+.contact {
+  background: black;
+  padding: 120px 24px 160px;
+  text-align: center;
+}
+
+.contact-title {
+  color: white;
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+  margin-top: -2px;
+
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.15),
+    0 0 22px rgba(255,255,255,0.12);
+
+  animation: portfolioGlow 7s ease-in-out infinite;
+}
+
+/* GRID DOS CARDS */
+.contact-cards {
+  margin-top: -80px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* CARD */
+.contact-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 40px 24px;
+  border-radius: 16px;
+  color: white;
+  text-decoration: none;
+  margin-top: -20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  transition: all 0.35s ease;
+}
+
+/* ÍCONE */
+.contact-card i {
+  font-size: 2.4rem;
+}
+
+/* TEXTO */
+.contact-card span {
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* HOVER */
+.contact-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.08);
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.15),
+    0 0 40px rgba(255,255,255,0.08);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ================= TOAST ================= */
+
+#toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+
+  background: rgba(0,0,0,0.85);
+  color: white;
+  padding: 14px 26px;
+  border-radius: 30px;
+
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s ease;
+
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.15),
+    0 0 40px rgba(255,255,255,0.08);
+
+  z-index: 9999;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+
+/* AJUSTE FINO DO TEXTO "CONTATO" */
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* 🔥 para de centralizar tudo */
+}
+
+
+
+/* SOBE APENAS O CONTEÚDO DO CARD DE CONTATO */
+.contact-card {
+  justify-content: flex-start !important; /* para de centralizar verticalmente */
+  padding-top: 40px; /* 🔥 CONTROLA A ALTURA DO TEXTO */
+}
+
+/* 🔥 SOBE APENAS O TEXTO "CONTATO" */
+.contact-title {
+  margin-top: -385px; /* ajuste fino aqui */
+}
+
+.partners {
+  padding-bottom: 260px; /* 🔥 cria espaço REAL abaixo dos parceiros */
+}
+
+.contact {
+  position: relative;
+  z-index: 2;
+}
+
+.partners,
+.contact {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= MOBILE – CONTATO ================= */
+/* ===== AJUSTE APENAS DO CONTEÚDO DOS CARDS (MOBILE) ===== */
+/* ================= MOBILE FIX CONTATO ================= */
+/* FIX MOBILE – CENTRALIZAR CARDS DE CONTATO */
+@media (max-width: 768px) {
+
+  .contact-cards {
+    justify-items: center;   /* centraliza os cards */
+  }
+
+  .contact-card {
+    width: 100%;
+    max-width: 360px;        /* mantém tamanho visual */
+  }
+
+}
+
+
+/* FIX EMAIL – QUEBRA CORRETA NO MOBILE */
+.contact-card span {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-align: center;
+}
+
+/* 🔥 CONTROLE FINAL DO TÍTULO PARCEIROS */
+.partners-title {
+  font-size: 1.5rem !important;
+}
+
+/* 🔥 REMOVE INTERAÇÃO DO VÍDEO HERO NO MOBILE */
+.bg-video {
+  pointer-events: none;
+}
